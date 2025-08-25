@@ -1,0 +1,26 @@
+<template>      
+    <lightning-card title="Accounts" icon-name="standard:account">  
+        <div slot="actions">
+            <lightning-button-menu 
+                alternative-text="Show menu"
+                onselect={handleOnselect}>
+                <lightning-menu-item 
+                    value="New" 
+                    label="New">
+                </lightning-menu-item>
+            </lightning-button-menu>
+        </div>
+        <template if:true={accounts}>      
+            <lightning-datatable
+                key-field="Id"
+                data={accounts}
+                columns={columns}
+                onrowaction={handleRowAction}
+                onrowselection={handleRowSelection}>
+            </lightning-datatable>  
+        </template>      
+        <template if:true={error}>  
+            {error}>                  
+            </template>  
+    </lightning-card>
+</template>

@@ -1,0 +1,25 @@
+<template>
+<div>
+<table>
+    <tr>
+    <th>Mon</th>
+    <th>Tue</th>
+    <th>Wed</th>
+    <th>Thus</th>
+    <th>Fri</th>
+    <th>Sat</th>
+    </tr>
+<template for:each={records} for:item="rec">
+    <tr key={rec.Id}>
+        <td><lightning-input  onchange={handleChange} record={rec.Id} field='Mon__c' value={rec.Mon__c}></lightning-input></td>
+        <td><lightning-input record={rec.Id} field='Tue__c' onchange={handleChange} value={rec.Tue__c}></lightning-input></td>
+        <td><lightning-input record={rec.Id} field='Wed__c' onchange={handleChange} value={rec.Wed__c}></lightning-input></td>
+        <td><lightning-input record={rec.Id} field='Thus__c' onchange={handleChange} value={rec.Thus__c}></lightning-input></td>
+        <td><lightning-input record={rec.Id} field='Fri__c' onchange={handleChange} value={rec.Fri__c}></lightning-input></td>
+        <td><lightning-input record={rec.Id} field='Sat__c' onchange={handleChange} value={rec.Sat__c}></lightning-input></td>
+    </tr>            
+</template>
+</table>
+<button onclick={handleSave}>Save</button>
+</div>
+</template>

@@ -1,0 +1,13 @@
+.approved-status {
+    color: green;
+}
+
+.ellipsis {
+    font-size: 20px; 
+    color: black; 
+}
+
+.mainTemplate{
+    height: 300px;
+    overflow: scroll;
+}

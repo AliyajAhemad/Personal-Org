@@ -1,0 +1,12 @@
+/* CSS file */
+.custom-quick-action {
+    --quick-action-width: 90%; /* Customize this value */
+    --quick-action-max-width: 1200px; /* Customize this value */
+}
+
+/* Override the modal container styles */
+.custom-quick-action .uiModal--medium .modal-container {
+    width: var(--quick-action-width) !important;
+    max-width: var(--quick-action-max-width) !important;
+    min-width: 480px !important; /* Keep or adjust as needed */
+}

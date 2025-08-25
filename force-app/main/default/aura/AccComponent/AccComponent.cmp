@@ -1,0 +1,44 @@
+<aura:component controller="AccountsController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+     <aura:attribute name="accounts" type="Account[]"/>
+     <aura:handler name="init" action="{!c.doInit}" value="{!this}"/>
+
+
+
+    <lightning:layout>
+        <lightning:layoutItem padding="around-small" size="12">
+            <div class="slds">
+
+                <table class="slds-table slds-table--bordered slds-table--striped">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="slds-truncate">Name</span></th>
+                            <th scope="col"><span class="slds-truncate">Phone</span></th>
+                             <th scope="col"><span class="slds-truncate">Industry</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <aura:iteration items="{!v.accounts}" var="res">
+                            <tr >
+                                <td scope="row">
+                                    <div class="slds-truncate" title="{!res.Name}">
+                                        {!res.Name}
+                                    </div>
+                                </td>
+                                <td scope="row">
+                                    <div class="slds-truncate" title="{!res.Phone}">
+                                        {!res.Phone}
+                                    </div></td>
+                                <td scope="row">
+                                    <div class="slds-truncate" title="{!res.Industry}">
+                                       {!res.Industry}
+                                    </div>
+                                </td>
+
+                            </tr>
+                        </aura:iteration>
+                    </tbody>
+                </table>
+            </div>
+        </lightning:layoutItem>
+    </lightning:layout>
+</aura:component>

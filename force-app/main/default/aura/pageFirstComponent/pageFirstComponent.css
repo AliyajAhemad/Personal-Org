@@ -1,0 +1,44 @@
+.THIS {
+	
+}
+
+.THIS.firstComponent{
+    width:100%;
+    display:flex;
+}
+.THIS.firstComponent div{
+    padding:10px;
+    border:1px solid black;
+    width:50%;
+}
+.THIS.firstComponent div h1{
+    padding:5px 5px 5px 30px;
+}
+
+.THIS.TABLE table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.THIS.TABLE table{
+    border:1px solid black;
+}
+
+
+.THIS.TABLE td{
+  border-right: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+.THIS.TABLE th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+/*
+.THIS.TABLE tr:nth-child(even) {
+  background-color: #dddddd;
+}
+*/

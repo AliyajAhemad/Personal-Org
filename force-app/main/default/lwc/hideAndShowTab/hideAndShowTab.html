@@ -1,0 +1,16 @@
+<template>
+    <lightning-card>
+        <lightning-button variant="brand" label="Show Tab 1" onclick={handleClick}></lightning-button>
+        <lightning-button variant="brand" label="Show Tab 2" onclick={handleClick}></lightning-button>
+        <lightning-button variant="brand" label="Hide Tab 1" onclick={handleClick}></lightning-button>
+        <lightning-button variant="brand" label="Hide Tab 2" onclick={handleClick}></lightning-button>
+        <lightning-tabset variant="scoped">
+            <template if:true={tabOneBool}>
+                <lightning-tab label="Item One"> Content for tab 1 </lightning-tab>
+            </template>
+            <template if:true={tabTwoBool}>
+                <lightning-tab label="Item Two"> Content for tab 2 </lightning-tab>
+            </template>
+        </lightning-tabset>
+    </lightning-card>
+</template>

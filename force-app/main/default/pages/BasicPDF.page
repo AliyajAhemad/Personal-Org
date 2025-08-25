@@ -1,0 +1,20 @@
+<apex:page renderAs="pdf" showHeader="false">
+    <style>
+        @page {
+            @bottom-center {
+                content: element(footer);
+            }
+        }
+        div.footer {
+            position: running(footer);
+            font-size: 10px;
+            text-align: center;
+        }
+    </style>
+
+    <div class="footer">
+        Confidential - © 2025 My Company
+    </div>
+
+    <p>Document body...</p>
+</apex:page>

@@ -1,0 +1,88 @@
+<template>
+    <lightning-card>
+        <table class="slds-table">
+            <tr>
+                <th>Name</th>
+                <th>Industry</th>
+                <th>Active Date</th>
+                <th>Is Active?</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+            <template iterator:it={accounts}>
+                <tr key={it.value.Name}>
+                    <td>
+                        <lightning-input
+                            type="text"
+                            label="Account Name"
+                            value={it.value.Name}
+                            data-record-id={it.index}
+                            onchange={handleChange}
+                            variant="label-hidden">
+                        </lightning-input>
+                    </td>
+                    <td>
+                        <lightning-combobox
+                            key={it.value.Name}
+                            value={it.value.Industry}
+                            options={industryOptions}
+                            data-record-id={it.index}
+                            onchange={handleChange}
+                            label="Industry"
+                            variant="label-hidden">
+                        </lightning-combobox>
+                    </td>
+                    <td><lightning-input
+                            type="date" label="Active Date"
+                            value={it.value.Active_Date__c}
+                            data-record-id={it.index}
+                            onchange={handleChange}
+                            variant="label-hidden">
+                        </lightning-input>
+                        </td>
+                    <td><lightning-input
+                            type="checkbox"
+                            label="Is Active?"
+                            value={it.value.Is_Active__c}
+                            data-record-id={it.index}
+                            onchange={handleChange}
+                            variant="label-hidden">
+                        </lightning-input>
+                    </td>   
+                    <td>                 
+                        <lightning-combobox
+                            key={it.value.Name}
+                            value={it.value.Type}
+                            data-record-id={it.index}
+                            options={typeOptions}
+                            onchange={handleChange}
+                            label="Type">
+                        </lightning-combobox>
+                    </td>
+                    <td><lightning-input
+                            type="text"
+                            label="Description"
+                            value={it.value.Description}
+                            data-record-id={it.index}
+                            onchange={handleChange}>
+                        </lightning-input>
+                    </td>
+                    <td><lightning-button
+                            variant="base"
+                            label="Delete"
+                            onclick={deleteRow}
+                            data-record-id={it.index}>
+                        </lightning-button>
+                    </td>
+                </tr>
+            </template>
+            <tr>
+                <td><lightning-button label="Add Row" onclick={addRow}></lightning-button></td>
+            </tr>
+        </table>
+        <p slot="footer">
+            <lightning-button variant="brand" label="Save Records" onclick={saveAccounts}></lightning-button>
+        </p>
+    </lightning-card>
+</template>

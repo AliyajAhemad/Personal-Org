@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Draggable Table">
+
+
+         <!-- Modal -->
+        
+            <ul class="slds-list_ordered">
+                <template for:each={columns} for:item="column" for:index="index">
+                    <li key={column.field} draggable="true" ondragstart={handleDragStart} data-index={index}>
+                        <span>{column.label}</span>
+                    </li>
+                </template>
+            </ul>
+        
+        <!-- End Modal -->
+        <div class="slds-m-around_medium">
+            <div class="table-container">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr>
+                            <template for:each={columns} for:item="column">
+                                <th key={column.field}>{column.label}</th>
+                            </template>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={data} for:item="row">
+                        <tr key={row.id}>
+                                <td >{row.name}</td>
+                                <td>{row.email}</td>                            
+                        </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </lightning-card>
+</template>

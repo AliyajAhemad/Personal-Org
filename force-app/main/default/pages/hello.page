@@ -1,0 +1,46 @@
+<apex:page >
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css"/>  <form>
+      <header>
+         <ul>
+             <li id="list" onclick="fun()">Home</li>
+             <li>About Us</li>
+          </ul>
+      </header>
+      <button type="button" class="btn btn-primary">Primary</button>
+    </form>
+    <apex:image onmouseover="mouse()" value="{!$Resource.eventImage}" height="100px"/>
+    <style>
+    header{
+        border-bottom:1px solid black;
+       
+        }
+       ul{
+        
+        display:flex;
+        list-style:none;
+        
+        }
+	 	li{
+        border:1px solid black;
+        padding:10px;
+        text-align:center;
+ 		width:100px;
+        border-radius:5px;
+        }
+        li:hover{
+        background:black;
+        color:white;
+        cursor:pointer;
+        }
+   
+    </style>
+    <script>
+    function fun(){
+        document.getElementById("#list")
+        console.log("Hi Vaibhavi");
+        }
+    function mouse(){
+        alert("Hi Vaibhavi!!");    
+    }
+    </script>
+</apex:page>

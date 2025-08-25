@@ -1,0 +1,59 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" controller="pageFirstComponentController">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="fetchedAccount" type="Account" />
+    <aura:attribute name="contactList" type="List" />
+    
+    <div class="firstComponent">
+        <div>
+            <h1>Account Name : {!v.fetchedAccount.Name}</h1>
+            <h1>Phone : {!v.fetchedAccount.Phone}</h1>
+            <h1>Email : {!v.fetchedAccount.Email__c}</h1>
+        </div>
+        <div>
+            <h1>Industry : {!v.fetchedAccount.Industry}</h1>
+            <h1>Rating : {!v.fetchedAccount.Rating}</h1>
+            <h1>Year Started : {!v.fetchedAccount.Started}</h1>
+        </div>
+    </div>
+    <div class="TABLE">
+        <table> 
+          <tr>
+            <th>Sr No.</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+          </tr>
+          
+          <aura:iteration items="{!v.contactList}" var="item">
+        	<td ></td>
+              <tr>
+                <td value = "{!item.id}"></td>
+                <td value = "{!item.id}">{!item.Name}</td>
+                <td value = "{!item.id}">{!item.Phone}</td>
+                <td value = "{!item.id}">{!item.Email}</td>
+              </tr>
+          </aura:iteration>
+        </table>
+    </div>
+    
+    <div class="TABLE">
+        <table> 
+          <tr>
+            <th>Sr No.</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+          </tr>
+          
+          <aura:iteration items="{!v.contactList}" var="item">
+        	<td ></td>
+              <tr>
+                <td value = "{!item.id}"></td>
+                <td value = "{!item.id}">{!item.Name}</td>
+                <td value = "{!item.id}">{!item.Phone}</td>
+                <td value = "{!item.id}">{!item.Email}</td>
+              </tr>
+          </aura:iteration>
+        </table>
+    </div>
+</aura:component>

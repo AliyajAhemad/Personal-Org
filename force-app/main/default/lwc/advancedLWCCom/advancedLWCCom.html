@@ -1,0 +1,26 @@
+<template>
+    <lightning-card class="slds-p-around_small">
+        <div class="slds-m-bottom_small">
+            <lightning-button label={buttonLabel} onclick={toggleTabs} variant="neutral"></lightning-button>
+        </div>
+        <div class={tabContainerClass}>
+            <lightning-tabset variant="vertical" class="slds-tabs_vertical">
+                <lightning-tab label="Tab 1" class="slds-tabs_default">
+                    Test Content Tab 1
+                </lightning-tab>
+                <lightning-tab label="Tab 2" class="slds-tabs_default">
+                    Test Content Tab 2
+                </lightning-tab>
+                <lightning-tab label="Tab 3" class="slds-tabs_default">
+                    Test Content Tab 3
+                </lightning-tab>
+                <lightning-tab label="Tab 4" class="slds-tabs_default">
+                    Test Content Tab 4
+                </lightning-tab>
+                <lightning-tab label="Tab 5" class="slds-tabs_default">
+                    Test Content Tab 5
+                </lightning-tab>
+            </lightning-tabset>
+        </div>
+    </lightning-card>
+</template>

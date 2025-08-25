@@ -1,0 +1,57 @@
+<template>
+    <lightning-card title="Accordion Example">
+        <div class="slds-m-around_medium">
+            <lightning-button
+                label="Expand All"
+                onclick={expandAll}
+                class="slds-m-around_medium">
+            </lightning-button>
+            <lightning-button
+                label="Collapse All"
+                onclick={collapseAll}
+                class="slds-m-around_medium">
+            </lightning-button>
+        </div>
+        <lightning-accordion allow-multiple-sections-open class="slds-m-around_medium" active-section-name={activeSections}>
+            <lightning-accordion-section name="A" label="Accordion Title A">
+                <p>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing
+                </p>
+            </lightning-accordion-section>
+            <lightning-accordion-section name="B" label="Accordion Title B">
+                <p>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing
+                </p>
+            </lightning-accordion-section>
+            <lightning-accordion-section name="C" label="Accordion Title C">
+                <p>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing<br/>
+                    Testing
+                </p>
+            </lightning-accordion-section>
+        </lightning-accordion>
+    </lightning-card>
+</template>

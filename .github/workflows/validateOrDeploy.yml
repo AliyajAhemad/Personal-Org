@@ -1,0 +1,162 @@
+name: validate and deploy personal org environment on merge
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - main
+    paths:
+      - 'force-app/**'
+
+jobs:
+  # ---------------------
+  # 1. VALIDATION JOB (only if Apex classes changed)
+  # ---------------------
+  Validate:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    environment: personal
+    outputs:
+      test_classes: ${{ steps.tests.outputs.TEST_CLASSES }}
+      class_changed: ${{ steps.check.outputs.CLASS_CHANGED }}
+    steps:
+      - name: '[DEBUG] Setup Node'
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: '[DEBUG] Checkout source code'
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: '2'
+
+      - name: '[DEBUG] Install sfdx'
+        run: |
+          echo "[DEBUG] Installing Salesforce CLI..."
+          npm install @salesforce/cli --global
+          sf --version
+
+      - name: '[DEBUG] Install sfdx git delta'
+        run: |
+          echo "[DEBUG] Installing sfdx-git-delta plugin..."
+          echo Y | sfdx plugins:install sfdx-git-delta
+          sfdx plugins
+
+      - name: '[DEBUG] Create delta packages'
+        run: |
+          echo "[DEBUG] Creating delta from HEAD~1 to HEAD..."
+          mkdir changed-sources
+          sf sgd source delta --to "HEAD" --from "HEAD~1" --output changed-sources/ --generate-delta --source force-app/
+          echo "[DEBUG] Delta packages created under changed-sources/"
+
+      - name: '[DEBUG] Login to Salesforce'
+        run: |
+          echo "[DEBUG] Logging in with JWT..."
+          echo "${{ secrets.JWT_SERVER_KEY }}" > server.key
+          sf org login jwt \
+            --username "${{ secrets.DEPLOYMENT_USER_NAME }}" \
+            --jwt-key-file server.key \
+            --client-id "${{ secrets.CONSUMER_KEY }}" \
+            --instance-url ${{ vars.INSTANCE_URL }} \
+            --set-default
+          sf org display --target-org "${{ secrets.DEPLOYMENT_USER_NAME }}"
+
+      - name: '[DEBUG] Check if Apex class changed'
+        id: check
+        run: |
+          echo "[DEBUG] Checking for Apex class changes..."
+          CHANGED=$(git diff --name-only HEAD~1 HEAD | grep 'force-app.*\.cls$' || true)
+          echo "[DEBUG] Changed files: $CHANGED"
+          if [ -n "$CHANGED" ]; then
+            echo "CLASS_CHANGED=true" >> $GITHUB_OUTPUT
+            echo "[DEBUG] Apex classes changed"
+          else
+            echo "CLASS_CHANGED=false" >> $GITHUB_OUTPUT
+            echo "[DEBUG] No Apex classes changed"
+          fi
+
+      - name: '[DEBUG] Find changed test classes'
+        id: tests
+        run: |
+          echo "[DEBUG] Searching for test classes..."
+          TEST_CLASSES=$(git diff --name-only HEAD~1 HEAD \
+            | grep 'force-app' \
+            | grep 'Test.cls' \
+            | sed 's/.*\///' \
+            | sed 's/.cls//' \
+            | paste -sd "," -)
+          echo "[DEBUG] Found test classes: $TEST_CLASSES"
+          echo "TEST_CLASSES=$TEST_CLASSES" >> $GITHUB_OUTPUT
+
+      - name: '[DEBUG] Run validation (only if class changed)'
+        if: steps.check.outputs.CLASS_CHANGED == 'true'
+        run: |
+          echo "[DEBUG] Starting validation process..."
+          if [ -z "${{ steps.tests.outputs.TEST_CLASSES }}" ]; then
+            echo "[INFO] No specific test classes found. Validating with all local tests."
+            sf project deploy start \
+              --source-dir changed-sources/force-app \
+              --test-level RunLocalTests \
+              --dry-run
+          else
+            echo "[INFO] Validating with specified tests: ${{ steps.tests.outputs.TEST_CLASSES }}"
+            sf project deploy start \
+              --source-dir changed-sources/force-app \
+              --test-level RunSpecifiedTests \
+              --tests "${{ steps.tests.outputs.TEST_CLASSES }}" \
+              --dry-run
+          fi
+          echo "[DEBUG] Validation finished"
+
+  # ---------------------
+  # 2. DEPLOY JOB (always runs, waits for Validate if classes changed)
+  # ---------------------
+  Deploy:
+    needs: Validate
+    runs-on: ubuntu-latest
+    environment: personal
+    steps:
+      - name: '[DEBUG] Setup Node'
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: '[DEBUG] Checkout source code'
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: '2'
+
+      - name: '[DEBUG] Install sfdx'
+        run: |
+          echo "[DEBUG] Installing Salesforce CLI..."
+          npm install @salesforce/cli --global
+          sf --version
+
+      - name: '[DEBUG] Login to Salesforce'
+        run: |
+          echo "[DEBUG] Logging in with JWT..."
+          echo "${{ secrets.JWT_SERVER_KEY }}" > server.key
+          sf org login jwt \
+            --username "${{ secrets.DEPLOYMENT_USER_NAME }}" \
+            --jwt-key-file server.key \
+            --client-id "${{ secrets.CONSUMER_KEY }}" \
+            --instance-url ${{ vars.INSTANCE_URL }} \
+            --set-default
+          sf org display --target-org "${{ secrets.DEPLOYMENT_USER_NAME }}"
+
+      - name: '[DEBUG] Deploy metadata'
+        run: |
+          echo "[DEBUG] Starting deployment..."
+          if [ -z "${{ needs.Validate.outputs.test_classes }}" ]; then
+            echo "[INFO] No specific test classes found. Running all local tests."
+            sf project deploy start \
+              --source-dir changed-sources/force-app \
+              --test-level RunLocalTests
+          else
+            echo "[INFO] Running specified tests: ${{ needs.Validate.outputs.test_classes }}"
+            sf project deploy start \
+              --source-dir changed-sources/force-app \
+              --test-level RunSpecifiedTests \
+              --tests "${{ needs.Validate.outputs.test_classes }}"
+          fi
+          echo "[DEBUG] Deployment finished"

@@ -1,0 +1,146 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 10-24-2023
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+	<div class="mainTemplate">
+
+		<table class="slds-table slds-table_cell-buffer slds-table_bordered"
+			aria-labelledby="element-with-table-label other-element-with-table-label">
+			<thead>
+				<tr class="slds-line-height_reset">
+					<th class="" scope="col">
+						<div class="slds-truncate" title="Id">Sr No.</div>
+					</th>
+					<th class="" scope="col">
+						<div class="slds-truncate" title="Employee Name">Employee Name</div>
+					</th>
+					<th class="" scope="col">
+						<div class="slds-truncate" title="Type">Type</div>
+					</th>
+					<th class="" scope="col">
+						<div class="slds-truncate" title="From">From</div>
+					</th>
+					<th class="" scope="col">
+						<div class="slds-truncate" title="To">To</div>
+					</th>
+					<th class="" scope="col">
+						<div class="slds-truncate" title="Days">Days</div>
+					</th>
+					<th class="" scope="col">
+						<div class="slds-truncate" title="Reason">Reason</div>
+					</th>
+					<th class="" scope="col">
+						<div class="slds-truncate" title="Status">Status</div>
+					</th>
+					<th class="" scope="col">
+						<div class="slds-truncate" title="Action">Action</div>
+					</th>
+					<th scope="col">
+						<div class="slds-truncate" title="Select">
+							<div class="slds-grid slds-grid_vertical-align-center">
+								<div class="slds-col slds-size_1-of-12">
+									<lightning-input type="checkbox" onchange={selectAll} checked={checkCheckbox}>
+									</lightning-input>
+								</div>
+								<div class="slds-col slds-size_11-of-12 slds-m-left_medium">
+									<lightning-button-menu disabled={showCheckbox} alternative-text="Show menu"
+										menu-alignment="auto">
+										<lightning-menu-item value="Approve Selected" label="Approve Selected"
+											onclick={handleApproveSelected}>
+										</lightning-menu-item>
+										<lightning-menu-item value="Decline Selected" label="Decline Selected"
+											onclick={handleDeclineSelected}>
+										</lightning-menu-item>
+									</lightning-button-menu>
+								</div>
+							</div>
+						</div>
+					</th>
+
+				</tr>
+			</thead>
+			<tbody>
+				<template for:each={records} for:item="rec">
+					<tr class="slds-hint-parent" key={rec.Id} data-record-id={rec.Id} onclick={handleRecordClick}>
+						<td data-label="Row Number" scope="row">
+							<div class="slds-truncate">{rec.rowNumber}</div>
+						</td>
+						<td data-label="Employee Name">
+							<div class="slds-truncate">{rec.Empolyee_Name__c}</div>
+						</td>
+						<th data-label="Type">
+							<div class="slds-truncate">{rec.Type__c}</div>
+						</th>
+						<td data-label="From">
+							<div class="slds-truncate">{rec.formattedFromDate}</div>
+						</td>
+						<td data-label="To">
+							<div class="slds-truncate">{rec.formattedToDate}</div>
+						</td>
+						<td data-label="Days">
+							<div class="slds-truncate">{rec.Days__c}</div>
+						</td>
+						<td data-label="Reason" >
+							<div class="slds-truncate" style="width:150px;">{rec.Reason__c}</div>
+							<section if:true={showReason} onmouseover={reasonOver} onmouseout={reasonOut} aria-describedby="dialog-body-id-112" aria-labelledby="dialog-heading-id-117"
+								class="slds-popover slds-nubbin_left slds-popover_small" role="dialog">
+								<button class="slds-button slds-button_icon slds-button_icon-small slds-float_right slds-popover__close" title="Close dialog">
+								<svg class="slds-button__icon" aria-hidden="true">
+								<use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+								</svg>
+								<span class="slds-assistive-text">Close dialog</span>
+								</button>
+								<div class="slds-popover__body" id="dialog-body-id-112">
+									<div class="slds-media">
+										<div class="slds-media__body">
+											<header class="slds-popover__header">
+												<h2 class="slds-text-heading_small" id="dialog-heading-id-117">Header
+													title</h2>
+											</header>
+										</div>
+									</div>
+								</div>
+							</section>
+						</td>
+						<td data-label="Status">
+							<div class="slds-truncate ">{rec.Status__c}</div>
+						</td>
+						<td data-label="Action">
+							<div class="slds-truncate">
+								<template if:true={rec.showActions}>
+
+									<lightning-button-menu alternative-text="Show menu" menu-alignment="auto">
+										<lightning-menu-item value="Approve" label="Approve" data-record-id={rec.Id}
+											onclick={handleApprove} disabled={rec.showApproveButton}>
+										</lightning-menu-item>
+										<lightning-menu-item value="Decline Selected" label="Decline Selected"
+											data-record-id={rec.Id} onclick={handleReject}
+											disabled={rec.showRejectButton}>
+										</lightning-menu-item>
+									</lightning-button-menu>
+								</template>
+								<template if:false={rec.showActions}>
+									<div class="ellipsis">
+										...
+									</div>
+								</template>
+							</div>
+						</td>
+						<td data-label="Select">
+							<div class="slds-truncate">
+								<lightning-input type="checkbox" data-type="checkbox" data-record-id={rec.Id}
+									data-status__c={rec.Status__c} disabled={rec.showRejectButton}
+									onchange={handleCheckboxChange}></lightning-input>
+							</div>
+						</td>
+					</tr>
+				</template>
+			</tbody>
+		</table>
+	</div>
+
+</template>

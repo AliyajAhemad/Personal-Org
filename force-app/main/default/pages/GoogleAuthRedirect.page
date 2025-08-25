@@ -1,0 +1,51 @@
+<apex:page controller="GoogleAuthRedirectController" showHeader="false" sidebar="false">
+    <script>
+        window.onload = function() {
+            let accessToken = null;
+
+            // Try to get the access token from query parameters first
+            const queryParams = new URLSearchParams(window.location.search);
+            accessToken = queryParams.get('access_token');
+
+            console.log("Access Token from query params: ", accessToken);
+
+            // If not found in query params, try getting it from the hash (URL fragment)
+            if (!accessToken) {
+                const hash = window.location.hash;
+                console.log("Full hash string: ", hash);
+                
+                // Remove the leading '#' and parse the fragment
+                const hashParams = new URLSearchParams(hash.substring(1));
+                accessToken = hashParams.get('access_token');
+                
+                console.log("Access Token from hash params: ", accessToken);
+            }
+
+            // If not found in either, use regex as a fallback to search entire URL
+            if (!accessToken) {
+                const url = window.location.href;
+                console.log("Full URL: ", url);
+                const accessTokenMatch = url.match(/access_token=([^&]+)/);
+                if (accessTokenMatch) {
+                    accessToken = accessTokenMatch[1];
+                }
+                console.log("Access Token from regex: ", accessToken);
+            }
+
+            // If accessToken is found, store it and redirect; otherwise, display an error
+            if (accessToken) {
+                console.log("Final Access Token: ", accessToken);
+                localStorage.setItem('google_access_token', accessToken);
+
+                // Redirect to your LWC or main page (Update with your actual LWC URL)
+                //window.location.href = '/c/mainComponent';
+            } else {
+                document.getElementById('errorMessage').innerText = 'Failed to retrieve access token.';
+            }
+        };
+    </script>
+
+    <div>
+        <p id="errorMessage" class="slds-text-color_error"></p>
+    </div>
+</apex:page>

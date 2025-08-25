@@ -1,0 +1,10 @@
+<aura:component implements="force:appHostable" controller="GoogleAuthRedirectController">
+    <aura:attribute name="accessToken" type="String" />
+    <aura:attribute name="errorMessage" type="String" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <aura:if isTrue="{!not(empty(v.errorMessage))}">
+        <p class="slds-text-color_error">{!v.errorMessage}</p>
+    </aura:if>
+</aura:component>

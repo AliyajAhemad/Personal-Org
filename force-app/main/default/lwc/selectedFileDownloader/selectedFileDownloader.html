@@ -1,0 +1,31 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 11-10-2023
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-quick-action-panel header="Files Download">
+        <lightning-datatable
+            key-field="documentId"
+            data={files}
+            columns={columns}
+            onrowselection={handleRowSelection}>
+        </lightning-datatable>      
+        <div slot="footer">
+            <lightning-button 
+                variant="brand" 
+                label="Download Selected File(s)" 
+                onclick={downloadFiles}
+                class="slds-var-p-around_medium">
+            </lightning-button>
+            <lightning-button 
+                variant="brand" 
+                label="Close" 
+                onclick={closeQuickActionDialog}
+                class="slds-var-p-around_medium">
+            </lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

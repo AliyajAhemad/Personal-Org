@@ -1,0 +1,20 @@
+<template>
+
+    <div class=" slds-card container">
+        <h2>Custom Collapse Example</h2>
+        <p>Click on the button to toggle the collapse content.</p>
+        <button class="btn" onclick={toggleCollapse}>
+            Toggle Collapse
+        </button>
+        <div class={collapseClass}>
+            <div class="card">
+                <div class="card-body">
+                    This content will be collapsed and hidden by default. Click the button above to toggle its visibility.
+                </div>
+            </div>
+        </div>
+        <div>
+            <p> temp text </p>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,66 @@
+<apex:page controller="AutomotiveServiceFeedbackController">
+    <style>
+        .feedback-form {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+        }
+        .input-field {
+            margin-bottom: 20px;
+        }
+        .button-container {
+            text-align: center;
+        }
+        .submit-button {
+            background-color: #4CAF50;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .submit-button:hover {
+            background-color: #45a049;
+        }
+        .input-label {
+            font-weight: bold;
+            color: #333333;
+        }
+        .input-field input[type="text"],
+        .input-field textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+    </style>
+    
+    <apex:form >
+        <div class="feedback-form">
+            <apex:pageBlock title="Feedback Form">
+                <apex:pageMessages />
+                <apex:pageBlockSection >
+                    <!-- Greet the customer by name -->
+                    <p class="greeting">Welcome, {!con.Name}</p>
+                    <apex:inputField value="{!feedback.comments__c}" styleClass="slds-input input-field" />
+                </apex:pageBlockSection>
+                <div class="button-container">
+                    <apex:commandButton action="{!submitFeedback}" value="Submit" styleClass="submit-button" />
+                </div>
+            </apex:pageBlock>
+        </div>
+    </apex:form>
+</apex:page>

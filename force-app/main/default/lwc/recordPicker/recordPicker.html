@@ -1,0 +1,22 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 11-10-2023
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card>
+        <div class="slds-var-p-around_medium">
+            <lightning-record-picker
+                label="Accounts"
+                placeholder="Search Accounts"
+                object-api-name="Account"
+                onchange={handleChange}>
+            </lightning-record-picker>
+            <template if:true={selectedAccountId}>
+                Selected Account Id is {selectedAccountId}
+            </template>
+        </div>
+    </lightning-card>
+</template>

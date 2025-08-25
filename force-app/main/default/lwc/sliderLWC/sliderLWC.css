@@ -1,0 +1,111 @@
+.card {
+    padding: 10px;
+    height: 250px;
+    box-shadow: 1px 1px 4px rgba(230, 230, 230, 1);
+    min-width: 200px;
+    margin: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.5s ease;
+}
+
+.card:hover {
+    transform: scale(1.05); 
+    transition: transform 0.1s ease; 
+     box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.1), 
+                0px 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.container {
+    display: flex;
+    justify-content: space-evenly;
+    overflow-x: scroll;
+    box-sizing: border-box;
+    scroll-snap-type: x mandatory;
+}
+
+.button-container {
+    margin-top: auto;
+}
+
+.container::-webkit-scrollbar {
+    display: none; 
+}
+
+.slider-controls {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+
+    .slider-controls .left-arrow,
+    .slider-controls .right-arrow {
+        cursor: pointer;
+    }
+
+    .slds-card.container {
+        display: flex;
+        align-items: center;
+    }
+
+    .left-arrow, .right-arrow {
+        margin: 10px;
+    /* Your existing styles for arrow elements */
+    background-color: transparent;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    /* Add box-shadow */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1), 
+                0px 1px 3px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 1s ease;
+}
+
+.left-arrow:active, .right-arrow:active {
+    transform: scale(0.9); /* Scale down the arrow when clicked */
+    transition: transform 1s ease; /* Add a quick transition effect */
+}
+
+
+.left-arrow:hover, .right-arrow:hover {
+    background-color: white;
+    cursor: pointer;
+    /* Adjust box-shadow on hover */
+    box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.1), 
+                0px 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+
+
+    .left-arrow svg,
+    .right-arrow svg {
+        fill: #333; /* Adjust color as needed */
+    }
+
+/* .container{
+	box-sizing: border-box;
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-start;
+	overflow-x: scroll;
+    scroll-snap-type: x mandatory; 
+    -webkit-overflow-scrolling: touch; 
+    height: 100%;
+	padding-left: 100px !important;
+	scrollbar-width: none; 
+    -ms-overflow-style: none; 
+}
+
+.container::-webkit-scrollbar {
+    display: none; 
+
+.content {
+    width: 200px;
+	height: 200px;
+    box-sizing: border-box;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3); 
+    margin-right: 20px;
+    scroll-snap-align: start;
+    border-radius: 8px; 
+} */

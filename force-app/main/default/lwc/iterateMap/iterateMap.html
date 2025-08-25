@@ -1,0 +1,26 @@
+<template>      
+    <template if:true={mapRecords}>
+        <lightning-card>   
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Industry</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={mapRecords} for:item="rec">
+                        <tr key={rec.key}>
+                            <td>
+                                {rec.value.Name}
+                            </td>
+                            <td>
+                                <div>{rec.value.Industry}</div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </lightning-card>  
+    </template>      
+</template>

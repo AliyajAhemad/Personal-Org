@@ -1,0 +1,81 @@
+<template>
+    <template for:each={recordsGrouped} for:item="group">
+        <div key={group.ownerName}>
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                <thead>
+                    <tr>
+                        <th scope="col">User</th>
+                        <th scope="col">Account Name</th>
+                        <th scope="col">Opportunity Count</th>
+                        <th scope="col">Activity Count</th>
+                        <th scope="col">New Column</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{group.ownerName}</td>
+                        <td>
+                            <template for:each={group.records} for:item="record">
+                                <tr key={record.accountId}>
+                                    <td data-label="Account Name">{record.accountName}</td>
+                                </tr>
+                            </template>
+                        </td>
+                        <td>
+                            <template for:each={group.records} for:item="record">
+                                <tr key={record.accountId}>
+                                    <td data-label="Opportunity Count">{record.opportunityCount}</td>
+                                </tr>
+                            </template>
+                        </td>
+                        <td>
+                            <template for:each={group.records} for:item="record">
+                                <tr key={record.accountId}>
+                                    <td data-label="Activity Count">{record.activityCount}</td>
+                                </tr>
+                            </template>
+                        </td>
+                        <td>
+                            <template for:each={group.records} for:item="record">
+                                <tr key={record.accountId}>
+                                    <td data-label="New Column">
+                                        <lightning-button data-record-id={record.accountId}
+                                            label="Change Owner"
+                                            title="owner change"
+                                            onclick={handleButtonClick}
+                                        ></lightning-button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <template if:true={showModal}>
+        <div class="slds-modal slds-fade-in-open" role="dialog">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Change Owner</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                   <lightning-combobox
+                        label="Select New Owner"
+                        name="owner"
+                        value={selectedOwner}
+                        options={users}
+                        onchange={handleOwnerChange}
+                    ></lightning-combobox>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Change Owner" onclick={handleChangeOwner}></lightning-button>
+                    <lightning-button label="Close" onclick={closePopup}></lightning-button>
+                </footer>
+            </div>
+        </div>
+        
+            <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

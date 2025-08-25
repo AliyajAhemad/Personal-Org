@@ -1,0 +1,18 @@
+<template>
+    <lightning-card class="slds-m-around_medium">
+        <div class="slds-m-around_medium">
+            <lightning-button
+                label="Expand All"
+                onclick={clickToExpandAll}
+                class="slds-m-around_medium">
+            </lightning-button>
+            <lightning-button
+                label="Collapse All"
+                onclick={clickToCollapseAll}
+                class="slds-m-around_medium">
+            </lightning-button>
+        </div>
+        <lightning-tree items={listItems} class="slds-m-around_medium">            
+        </lightning-tree>
+    </lightning-card>
+</template>

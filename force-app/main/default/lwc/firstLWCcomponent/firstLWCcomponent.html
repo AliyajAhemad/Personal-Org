@@ -1,0 +1,17 @@
+<template>
+    <div> 
+        Helllo 
+        {object.name} ! </br>
+
+        <template for:each={varList} for:item='item' class='List'>
+            <div key={item.name}>
+                {item.name} - {item.age} </br>
+                </div>
+        </template>
+        <button onclick={handleClick}>show Text</button>
+        <template if:true={showText}>
+            <br/>showing text
+        </template>
+        
+    </div>
+</template>

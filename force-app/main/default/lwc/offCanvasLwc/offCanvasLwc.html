@@ -1,0 +1,15 @@
+<template>
+    <div class="slds-card">
+    <div class={overlayClass} onclick={closePanel}></div>
+    <div class={panelClass}>
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Offcanvas Panel</h5>
+            <button type="button" class="btn-close" aria-label="Close" onclick={closePanel}></button>
+        </div>
+        <div class="offcanvas-body">
+            <p>This is the content of the offcanvas panel.</p>
+        </div>
+    </div>
+    <button class="btn btn-primary" onclick={togglePanel}>Toggle Panel</button>
+    </div>
+</template>

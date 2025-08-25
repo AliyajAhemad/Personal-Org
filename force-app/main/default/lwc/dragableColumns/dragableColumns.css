@@ -1,0 +1,22 @@
+.card {
+    margin: 0.5rem;
+    cursor: move;
+}
+
+.dragging {
+    opacity: 0.5;
+    border: 2px dashed #0176d3;
+}
+
+.drag-over {
+    border: 2px dashed #0176d3;
+    background-color: #f3f6f9;
+}
+
+.sections-container {
+    min-height: 150px;
+    padding: 1rem;
+    background-color: #fafaf9;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}

@@ -1,0 +1,49 @@
+<template>
+    <div class="slds-grid slds-wrap slds-p-around_medium">
+        <div class="slds-size_1-of-1">
+            <p class="slds-text-heading_small">{activeSectionMessage}</p>
+            <lightning-button onclick={handleSetActiveSectionC} label="Open Section C"></lightning-button>
+        </div>
+        <div class="slds-size_1-of-1 slds-m-top_medium">
+            <article class="slds-card">
+                <div class="slds-card__header">
+                    <h2 class="slds-text-heading_small">Accordion Sections</h2>
+                </div>
+                <div class="slds-card__body">
+                    <lightning-accordion class="slds-accordion" onsectiontoggle={handleToggleSection} active-section-name="B">
+                        <lightning-accordion-section name="A" label="Accordion Title A">
+                            <lightning-button-menu slot="actions"
+                                                  alternative-text="Show menu"
+                                                  icon-size="x-small"
+                                                  menu-alignment="right">
+                                <lightning-menu-item value="New" label="Menu Item One"></lightning-menu-item>
+                                <lightning-menu-item value="Edit" label="Menu Item Two"></lightning-menu-item>
+                            </lightning-button-menu>
+                            <p>This is the content area for section A.</p>
+                            <p>.</p>
+                            <p>.</p>
+                            <p>.</p>
+                            <p>The section height expands to fit your content.</p>
+                        </lightning-accordion-section>
+
+                        <lightning-accordion-section name="B" label="Accordion Title B">
+                            <p>This is the content area for section B.</p>
+                            <p>.</p>
+                            <p>.</p>
+                            <p>.</p>
+                            <p>The section height expands to fit your content.</p>
+                        </lightning-accordion-section>
+
+                        <lightning-accordion-section name="C" label="Accordion Title C">
+                            <p>This is the content area for section C.</p>
+                            <p>.</p>
+                            <p>.</p>
+                            <p>.</p>
+                            <p>The section height expands to fit your content.</p>
+                        </lightning-accordion-section>
+                    </lightning-accordion>
+                </div>
+            </article>
+        </div>
+    </div>
+</template>

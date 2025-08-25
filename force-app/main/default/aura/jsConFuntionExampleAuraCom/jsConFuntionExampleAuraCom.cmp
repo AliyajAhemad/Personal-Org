@@ -1,0 +1,8 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name = 'variable' type = 'string' default='aliyaj'/> 
+    <lightning:button label="buttonone" onclick="{!c.function1}" />
+    <lightning:button label="buttontwo" onclick="{!c.function2}" />
+ 
+    Value : {!v.variable}
+</aura:component>

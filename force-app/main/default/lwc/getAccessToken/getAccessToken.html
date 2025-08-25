@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Google Drive File Upload">
+        <template if:true={accessToken}>
+            <p class="slds-text-color_success">Access Token: {accessToken}</p>
+            <!-- Add your file upload logic here -->
+        </template>
+        <template if:true={errorMessage}>
+            <p class="slds-text-color_error">{errorMessage}</p>
+        </template>
+        <lightning-button label="Authorize Google Drive" onclick={authorizeGoogle}></lightning-button>
+    </lightning-card>
+</template>

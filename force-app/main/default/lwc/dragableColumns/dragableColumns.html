@@ -1,0 +1,94 @@
+<template>
+    <div class="slds-card">
+        <div class="sections-container slds-grid slds-wrap">
+            <template for:each={sections} for:item="section" for:index="index">
+                <div key={section.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-large-size_1-of-4">
+                    <div class="slds-card card" draggable="true" 
+                          ondragstart={handleDragStart} 
+                          ondragover={handleDragOver} 
+                          ondrop={handleDrop} 
+                          data-id={section.id}>
+                        <div class="slds-card__header slds-grid">
+                            <h2 class="slds-card__header-title slds-truncate" title={section.label}>
+                                {section.label}
+                            </h2>
+                            <lightning-button-icon icon-name="utility:close" 
+                                                 alternative-text="Remove" 
+                                                 onclick={handleRemoveSection} 
+                                                 data-id={section.id}
+                                                 class="slds-m-left_auto">
+                            </lightning-button-icon>
+                        </div>
+                        <div class="slds-card__body slds-card__body_inner">
+                            <lightning-input type="text" 
+                                           label="Field Label" 
+                                           value={section.label} 
+                                           onchange={handleLabelChange} 
+                                           data-id={section.id}>
+                            </lightning-input>
+                            <lightning-input type="text" 
+                                           label="Field API Name" 
+                                           value={section.name} 
+                                           onchange={handleNameChange} 
+                                           data-id={section.id}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-large-size_1-of-4">
+                <div class="slds-card">
+                    <div class="slds-card__body slds-card__body_inner slds-text-align_center">
+                        <lightning-button label="Add Section" 
+                                         icon-name="utility:add" 
+                                         onclick={handleAddSection}
+                                         variant="brand">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-m-top_large">
+            <div class="slds-grid slds-grid_align-end">
+                <lightning-button label="Refresh Data" 
+                                 onclick={refreshData}
+                                 class="slds-m-right_small">
+                </lightning-button>
+                <lightning-button label="Load Sample Data" 
+                                 variant="brand"
+                                 onclick={loadSampleData}>
+                </lightning-button>
+            </div>
+            
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-m-top_medium">
+                <thead>
+                    <tr>
+                        <template for:each={sections} for:item="section">
+                            <th key={section.id} class="slds-text-title_caps">{section.label}</th>
+                        </template>
+                        <th class="slds-text-title_caps">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={preparedTableData} for:item="row">
+                        <tr key={row.id}>
+                            <template for:each={row.cells} for:item="cell">
+                                <td key={cell.key}>{cell.value}</td>
+                            </template>
+                            <td>
+                                <div class="slds-p-around_medium lgc-bg">
+                                    <lightning-button-menu alternative-text="Actions">
+                                        <lightning-menu-item value="edit" label="Edit" icon-name="utility:edit"></lightning-menu-item>
+                                        <lightning-menu-item value="delete" label="Delete" icon-name="utility:delete"></lightning-menu-item>
+                                        <lightning-menu-item value="clone" label="Clone" icon-name="utility:copy"></lightning-menu-item>
+                                    </lightning-button-menu>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>
